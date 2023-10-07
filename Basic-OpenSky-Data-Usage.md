@@ -5,7 +5,7 @@ Opensky Network can be accessed through `ssh -p 2230 -l andrerg01 data.opensky-n
 
 Once ssh-ing there, you are thrown in the Impala shell. Look at manual for more details
 
-The tables ending with `data_4` are the most up-to-date and accurate ones, the others are depricated.
+The tables ending with `_data4` are the most up-to-date and accurate ones, the others are depricated.
 # Querying Flight Data
 
 ## Table of interest
