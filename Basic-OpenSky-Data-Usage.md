@@ -152,6 +152,12 @@ The example output of this query should be
 ...
 ```
 
+## Caveats
+
+It seems that whenever OpenSky offers data in a second-by-second basis, and if data was not available for a given second if fills that point with the values of the previous dataset, resulting in unreliable data.
+A simple measure to take care of this is to ignore any times where the latitude and longitude (`lat` and `lon`) are unchanged, resulting in the "true" measured data which can be properly interpolated, as shown below
+<img width="1212" alt="image" src="https://github.com/Andrerg01/FlightPathAnalysis/assets/29161499/c852f7fc-289c-4563-94ec-7f90f2a11fd5">
+
 ## Troubleshooting
 
 There are some dates that will return an error like the one below:
