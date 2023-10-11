@@ -5,11 +5,11 @@
 
 # Shell Access
 
-Opensky Network can be accessed through `ssh -p 2230 -l andrerg01 data.opensky-network.org` (change `andrerg01` to whatever username is proper). One needs credentials, it can be acquired by contacting the administrators of the website.
+Opensky Network can be accessed through `ssh -p 2230 -l andrerg01 data.opensky-network.org` (change `andrerg01` to whatever username is proper). One needs credentials, it can be acquired by contacting the administrators of the [website](https://opensky-network.org/about/contact).
 
-Once ssh-ing there, you are thrown in the Impala shell. Look at manual for more details
+Once ssh-ing there, you are thrown in the Impala shell. Look at [A Quick Guide To OpenSky's Impala Shell](https://opensky-network.org/data/impala) for more details
 
-The tables ending with `_data4` are the most up-to-date and accurate ones, the others are depricated.
+The tables ending with `_data4` are the most up-to-date and accurate ones, the others are deprecated.
 # Querying Flight Data
 
 ## Table of interest
