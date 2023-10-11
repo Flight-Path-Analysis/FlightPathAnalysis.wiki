@@ -10,9 +10,9 @@ Opensky Network can be accessed through `ssh -p 2230 -l andrerg01 data.opensky-n
 Once ssh-ing there, you are thrown in the Impala shell. Look at [A Quick Guide To OpenSky's Impala Shell](https://opensky-network.org/data/impala) for more details
 
 The tables ending with `_data4` are the most up-to-date and accurate ones, the others are deprecated.
-# Querying Flight Data
+## Querying Flight Data
 
-## Table of interest
+### Table of interest
 In order to query flight data, we'll need the table `flights_data4`. Below is a description of the table.
 ```
 +----------------------------------+----------------------+-----------------------------+
@@ -56,7 +56,7 @@ Note that the `track` entry has issues and I believe is deprecated.
 
 The departure and arrival airports are estimated by the OpenSky network as the closest airport to the aircraft once it stopped broadcasting.
 
-## Making queries
+### Making queries
 An example of a query of interest would be:
 ```
 SELECT callsign, icao24, firstseen, lastseen, estdepartureairport, estarrivalairport
@@ -88,7 +88,7 @@ The example output of this query should be
 +----------+--------+------------+------------+---------------------+-------------------+
 ```
 
-## Troubleshooting
+### Troubleshooting
 
 There are some dates that will return an error like the one below:
 ```
@@ -99,8 +99,8 @@ Root cause: BlockMissingException: Could not obtain block: BP-2086186090-192.168
 This means that the file containing day=1692835200 is somehow corrupted or not accessible. A work around is to skip that day by adding the condition `day != 1692835200` (or whatever UNIX time is giving you trouble).
 That's done automatically by the querying functions.
 
-# Querying State Vectors
-## Table of interest
+## Querying State Vectors
+### Table of interest
 In order to query the state vectors of a flight, we'll need the table `state_vectors_data4`. Below is a description of the table.
 ```
 +---------------+------------+-----------------------------+
@@ -127,7 +127,7 @@ In order to query the state vectors of a flight, we'll need the table `state_vec
 +---------------+------------+-----------------------------+
 ```
 
-## Making queries
+### Making queries
 An example of a query of interest would be:
 ```
 SELECT time, lat, lon, velocity, heading, baroaltitude, geoaltitude, onground, hour
@@ -152,13 +152,13 @@ The example output of this query should be
 ...
 ```
 
-## Caveats
+### Caveats
 
 It seems that whenever OpenSky offers data in a second-by-second basis, and if data was not available for a given second if fills that point with the values of the previous dataset, resulting in unreliable data.
 A simple measure to take care of this is to ignore any times where the latitude and longitude (`lat` and `lon`) are unchanged, resulting in the "true" measured data which can be properly interpolated, as shown below
 <img width="1212" alt="image" src="https://github.com/Andrerg01/FlightPathAnalysis/assets/29161499/c852f7fc-289c-4563-94ec-7f90f2a11fd5">
 
-## Troubleshooting
+### Troubleshooting
 
 There are some dates that will return an error like the one below:
 ```
