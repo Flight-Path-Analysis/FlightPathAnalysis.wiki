@@ -1,6 +1,6 @@
 **Project Documentation**
 - [Home](Home)
-- [Tutorials](Tutorials)
+- [Tutorials]
   - [Basic_OpenSky_Data_Query](Basic_OpenSky_Data_Query)
 
 **Project Meetings**
