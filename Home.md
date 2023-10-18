@@ -32,7 +32,7 @@ For guidance on the usage of the tools in the project, please keep reading.
 
 This [Jupyter Notebook](https://github.com/FlightPathAnalysis/FlightPathAnalysis/blob/main/prototyping/prototyping.ipynb) located in the `prototyping` directory in the repository provides a comprehensive usage of all the tools in the program, with example datasets and mock versions of large scale code.
 
-**Note**: For the data gathering portions of code, you'll need access to the OpenSky Database and [Whatever we're using for weather]. This is not required for the rest of the code, and you may use our [Public Sample Dataset] for the rest of the code.
+**Note**: For the data gathering portions of code, you'll need access to the OpenSky Database and [Whatever we're using for weather]. This is not required for the rest of the code, and you may use our [Public Sample Dataset](https://drive.google.com/drive/folders/13pp3z1NJYthXFBbyc2x76djZ2SfPZwS8?usp=drive_link) for the rest of the code.
 Below is a list of resources to contact the necessary entities to obtain access to the data.
  - OpenSky Contact Page: https://opensky-network.org/about/contact
 
