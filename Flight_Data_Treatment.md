@@ -9,4 +9,8 @@ When attempting to categorize different flight paths, tSNE constantly revealed t
 <img width="924" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/f1b794ce-cd5c-488c-8bf6-aa927f57466b">
 Looking at flight paths corresponding to those clusters revealed that they were flights that, more often then not, "started late" or "ended early", as can be seen below on the plots for Cluster 2 and Cluster 3.
 ![image](https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/04b33802-873f-4dbb-9fe4-c1cad3054a1f)
-To address this issue, the `coordinate-distance-thresh` attribute was added to the `config.yml` in order to set a minimum threshold for the starting airport.
+To address this issue, the `coordinate-distance-thresh` attribute was added to the `config.yml` in order to set a minimum threshold for the starting airport. This is further evident when looking at distributions of starting and ending longitudes and latitudes for the clusters
+![image](https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/cf9d24f2-0c1d-491d-8725-84e6732224be)
+A good value for it can be inferred from the table below, showing the standard deviation of starting and ending longitude and latitude for the clusters.
+<img width="730" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/ec3f077d-8e2e-4d50-9a38-aee3dcdea331">
+A threshold of ~$3\sigma$ of the valid clusters (not 2 and 3) should suffice for most cases. So a default value of `coordinate-distance-thresh = 0.12` should work out well. That is, if the flight had a latitude or longitude greater than that value from the airport's nominal coordinates, it's valid.
