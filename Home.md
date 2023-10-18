@@ -30,7 +30,7 @@ For guidance on the usage of the tools in the project, please keep reading.
 
 ## Usage:
 
-This [Jupyter Notebook](https://github.com/Andrerg01/FlightPathAnalysis/blob/main/prototyping/prototyping.ipynb) located in the `prototyping` directory in the repository provides a comprehensive usage of all the tools in the program, with example datasets and mock versions of large scale code.
+This [Jupyter Notebook](https://github.com/FlightPathAnalysis/FlightPathAnalysis/blob/main/prototyping/prototyping.ipynb) located in the `prototyping` directory in the repository provides a comprehensive usage of all the tools in the program, with example datasets and mock versions of large scale code.
 
 **Note**: For the data gathering portions of code, you'll need access to the OpenSky Database and [Whatever we're using for weather]. This is not required for the rest of the code, and you may use our [Public Sample Dataset] for the rest of the code.
 Below is a list of resources to contact the necessary entities to obtain access to the data.
@@ -38,7 +38,7 @@ Below is a list of resources to contact the necessary entities to obtain access 
 
 ### Quick Start
 
-1. Clone the repository: `[git clone https://github.com/Andrerg01/FlightPathAnalysis.git](https://github.com/Flight-Path-Analysis/FlightPathAnalysis.git)`
+1. Clone the repository: `git clone https://github.com/Andrerg01/FlightPathAnalysis.git`
 2. Navigate to the directory: `cd FlightPathAnalysis`
 3. Install the dependencies: `pip install -r requirements.txt` (Make sure you're in the environment you need)
 4. Modify the `config/config.yml` to suit your needs. For questions please consult the [Config File Wiki].
