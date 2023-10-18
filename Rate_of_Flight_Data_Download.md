@@ -1,0 +1,3 @@
+It took ~10 hours to download and compress all the data for KJFK->KLAX routes for 1 month of flights, consisting of a total of 637 flights.
+
+Extrapolating, one year worth of data for two back and forth routes should take about ~480 hours = 20 days on continuous download, which doesn't seem feasible given the constraints of the project due date and the fact we'll also need weather data, but I'll try to have the code run on my PC (Windows) so I can have it continuously downloading data on the background, maybe we'll have enough.
