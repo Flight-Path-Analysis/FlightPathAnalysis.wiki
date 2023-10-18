@@ -38,7 +38,7 @@ Below is a list of resources to contact the necessary entities to obtain access 
 
 ### Quick Start
 
-1. Clone the repository: `git clone https://github.com/Andrerg01/FlightPathAnalysis.git`
+1. Clone the repository: `[git clone https://github.com/Andrerg01/FlightPathAnalysis.git](https://github.com/Flight-Path-Analysis/FlightPathAnalysis.git)`
 2. Navigate to the directory: `cd FlightPathAnalysis`
 3. Install the dependencies: `pip install -r requirements.txt` (Make sure you're in the environment you need)
 4. Modify the `config/config.yml` to suit your needs. For questions please consult the [Config File Wiki].
