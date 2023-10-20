@@ -36,13 +36,39 @@ This [Jupyter Notebook](https://github.com/FlightPathAnalysis/FlightPathAnalysis
 Below is a list of resources to contact the necessary entities to obtain access to the data.
  - OpenSky Contact Page: https://opensky-network.org/about/contact
 
-### Quick Start
+### Getting Started
 
-1. Clone the repository: `git clone https://github.com/Andrerg01/FlightPathAnalysis.git`
-2. Navigate to the directory: `cd FlightPathAnalysis`
-3. Install the dependencies: `pip install -r requirements.txt` (Make sure you're in the environment you need)
-4. Modify the `config/config.yml` to suit your needs. For questions please consult the [Config File Wiki].
-5. (Not yet implemented) Run the main script: `./main.sh` (for Unix) or `main.bat` (for Windows)
+#### Downloading Anaconda (for environment management)
+1. You can download the Anaconda package from [here](https://www.anaconda.com/)
+2. Follow the installation instructions provided
+
+#### Creating environment (good resource: [Conda Cheat Sheet](https://docs.conda.io/projects/conda/en/4.6.0/_downloads/52a95608c49671267e40c689e0bc00ca/conda-cheatsheet.pdf))
+Once you have Anaconda installed
+3. Open the Anaconda Prompt (for windows) or the command line (for Unix)
+4. Create a new environment for this project (in this example we'll call it `FlightStats`) with `conda create --name FlightStats python=3.11`
+5. Activate the environment with `conda activate FlightStats`
+
+#### Cloning and installing dependencies
+6. Navigate on the command line to the path you'd like to install the project in `cd path/to/project`
+7. Clone the repository: `git clone https://github.com/Flight-Path-Analysis/FlightPathAnalysis.git`
+8. Navigate to the directory: `cd FlightPathAnalysis`
+9. Install the dependencies: `pip install -r requirements.txt` (Make sure you're in the environment you need)
+10. Create a `config.yml` file in the `config` directory as a copy of the `config_template.yml` file, edited for your own needs. `cp config/config_template.yml config/config.yml`. For questions please consult the [Config File Wiki].
+11. If you have access to the OpenSky database, create a `.yml` file with the credentials at `config/opensky_login.yml` (or whatever name, as long as it corresponds to the entry in the `config.yml` under `base-configs:opensky-credentials:`.
+The `opensky_credentials.yml` file should contain nothing but the following
+```
+username: YourUsername #Change it to your own opensky username
+password: YourPassword #Change it to your own opensky password
+```
+Make sure the file you put your credentials in is listed in the `.gitignore` file so it doesn't get accidentally uploaded.
+12. (Not yet implemented) Run the main script: `./main.sh` (for Unix) or `main.bat` (for Windows)
+
+#### Making the environment visible on Jupyter Lab (or Jupyter Notebook) (Instructions derived from [here](https://medium.com/@nrk25693/how-to-add-your-conda-environment-to-your-jupyter-notebook-in-just-4-steps-abeab8b8d084))
+13. To make the environment visible on Jupyter, you first need to install ipykernel with `conda install -c anaconda ipykernel`
+14. Add your environment to the list of Jupyter Kernels with `python -m ipykernel install --user --name=FlightStats`
+
+#### Managing git
+15. A recommended tool for managing git pushes/pulls/branches is [Visual Studio Code](https://code.visualstudio.com/)
 
 ## Contributing
 
