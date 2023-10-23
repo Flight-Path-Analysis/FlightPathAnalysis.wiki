@@ -1,5 +1,5 @@
 # Basic Data Request
-To have access to the NOAA Database through the API, one first needs to create a token from [this page](https://www.ncdc.noaa.gov/cdo-web/token). It should take less than 1 minute.
+To access the National Oceanic and Atmospheric Administration (NOAA) Database through the API, one first needs to create a token from [this page](https://www.ncdc.noaa.gov/cdo-web/token). It should take less than 1 minute.
 
 One acquired, we can use the `requests` python package to send requests to the server and read the responses. Be sure the have the package installed with:
 ```bash
@@ -18,7 +18,7 @@ The code snipped below is an example of a request that should work.
 import requests
 
 headers = {
-    "token": "MY_TOKEN" # Replace this with your token, or read it from a confidential file
+    "token": "MY_TOKEN" # Ensure to replace this with your token. For security reasons, consider reading it from a secure environment variable or a confidential file.
 }
 
 base_url = "https://www.ncei.noaa.gov/cdo-web/api/v2/data" # The URL where data requests are supposed to be sent to.
@@ -71,7 +71,7 @@ As the name suggests, this is the ID of the dataset we're requesting data from. 
 | Precipitation 15 Minute       | PRECIP_15   |
 | Precipitation Hourly          | PRECIP_HLY   |
 
-For this project, we'll be focusing on "Weather Radar (Level II)", which contains three-dimensional reflectivity (precipitation) and radial speed (wind speed) information. (We still need to explore it further to really understand it)
+For this project, we'll be focusing on "Weather Radar (Level II)", which contains three-dimensional reflectivity (precipitation) and radial speed (wind speed) information. Further explanation of how to read and interpret this data can be found on the corresponding [wiki](https://github.com/Flight-Path-Analysis/FlightPathAnalysis/wiki/Interpreting_Radar_Level_II_Data)
 
 To get this list of datasets, you can run the code below:
 ```python
@@ -164,3 +164,36 @@ In the case of our example, the first result is:
 {'date': '2023-01-01T00:00:00', 'datatype': 'PRCP', 'station': 'GHCND:AE000041196', 'attributes': 'D,,S,', 'value': 0.0}
 ```
 That is, the precipitation measure by the station "GHCND:AE000041196" on Jan 1st, 2023, is 0.0 and has the flags D,#,S. Further information about the flags can be found [here](https://docs.ropensci.org/rnoaa/articles/ncdc_attributes.html)
+
+## Accessing more data than the default limit
+As mentioned before, the api auto-imposes a limit of 25 responses, to access the rest, one can use a while loop, as shown on the example below, gather all possible [datatypes](#Request Parameters)
+```python
+import requests
+
+headers = {
+    "token": "MY_TOKEN"
+}
+
+url = "https://www.ncei.noaa.gov/cdo-web/api/v2/datatypes"
+offset = 1
+chunk_size = 100 # Maximum number of responses expected in each loop. Keep it manageble
+all_datatypes = []
+
+while True:
+    response = requests.get(f"{url}?limit={chunk_size}&offset={offset}", headers=headers)
+    data = response.json()
+    
+    # Append results to the list
+    all_datatypes.extend(data['results'])
+    
+    # Check if there's more data to fetch
+    if len(data['results']) < chunk_size:
+        break
+    
+    # Update the offset
+    offset += chunk_size
+
+all_datatypes
+
+```
+This code will gather the next 100 available datatypes until there's no more to be requested.
