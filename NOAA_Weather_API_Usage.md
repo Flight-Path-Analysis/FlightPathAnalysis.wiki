@@ -137,7 +137,7 @@ NOTICE: Not all stations and not all datasets and dates will have all datatypes 
 The format we want to get our data back. `json` is the best for our purposes, since we can directly interpret them as python dictionaries, but we could also choose `csv`, or `pdf`.
 
 ### `includeAttributes`
-Weather or not to include attributes to the data, explained below on [`results`](#response-parameters).
+Weather or not to include attributes to the data, explained below on [results](#response-parameters).
 
 ### `includeStationName`
 Weather or not to include the name of the station this data was drawn from
