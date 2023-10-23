@@ -130,6 +130,21 @@ all_datatypes
 As of the writing of this, there are 1566 different datatypes we can get, but as you can see from the response, most of them are pretty useless or redundant.
 NOTICE: Not all stations and not all datasets and dates will have all datatypes available.
 
+### `format`
+The format we want to get our data back. `json` is the best for our purposes, since we can directly interpret them as python dictionaries, but we could also choose `csv`, or `pdf`.
+
+### `includeAttributes`
+Weather or not to include attributes to the data, explained below on `results`.
+
+### `includeStationName`
+Weather or not to include the name of the station this data was drawn from
+
+### `includeStationLocation`
+Weather or not to include the location of the station the data was drawn from
+
+### `units`
+What units the data is returned in. Can be `metric` or `standard`
+
 ## Response parameters
 ### `metadata`
 This is just a header from the `requests` package with some information about the request, nothing important
