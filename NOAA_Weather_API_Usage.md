@@ -1,7 +1,10 @@
 # Basic Data Request
 To have access to the NOAA Database through the API, one first needs to create a token from [this page](https://www.ncdc.noaa.gov/cdo-web/token). It should take less than 1 minute.
 
-One acquired, we can use the `requests` python package to send requests to the server and read the responses. Be sure the have the package installed with `pip install requests`.
+One acquired, we can use the `requests` python package to send requests to the server and read the responses. Be sure the have the package installed with:
+```bash
+pip install requests
+```
 
 A request is made of up 3 main components. 
  - A `header`. A dictionary which will contain you credentials (your token).
@@ -134,7 +137,7 @@ NOTICE: Not all stations and not all datasets and dates will have all datatypes 
 The format we want to get our data back. `json` is the best for our purposes, since we can directly interpret them as python dictionaries, but we could also choose `csv`, or `pdf`.
 
 ### `includeAttributes`
-Weather or not to include attributes to the data, explained below on `results`.
+Weather or not to include attributes to the data, explained below on [`results`](#response-parameters).
 
 ### `includeStationName`
 Weather or not to include the name of the station this data was drawn from
