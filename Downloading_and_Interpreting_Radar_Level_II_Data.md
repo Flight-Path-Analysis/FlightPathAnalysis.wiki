@@ -212,6 +212,10 @@ For each type of measurement, such as `Reflectivity`, there's also a high-resolu
 The letter and suffix after `time, elevation, azimuth, distance, numRadials, numGates` correspond the measurement they relate to, for example, elevationR_HI is the elevation at which the measurement for Reflectivity_HI was taken.
 
 ### Units and conversions
-The `units`, `offsets`, `scale factors`, and `missing_value` for each measure can be found in the specs_dict we built in one of the steps above. More detailed information can be found [here](https://www.ncei.noaa.gov/pub/data/radar/Radar-Decoding-EasySolution.txt)
+The `units`, `offsets`, `scale factors`, and `missing_value` for each measure can be found in the specs_dict we built in one of the steps above.
 The `offset` and `scale_factor` come in when converting the data to the proper values, that is:
-$$\text{actual_value} = \text{raw_value} \times \text{scale_factor} + \text{offset}$$
+$$\text{actualValue} = \text{rawValue} \times \text{scaleFactor} + \text{offset}$$
+
+And the `missing_value` is tells you what values should not be used for analysis.
+
+This is it for now. oof, that's a lot, putting in more later.
