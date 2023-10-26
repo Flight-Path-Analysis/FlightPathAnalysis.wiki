@@ -876,4 +876,4 @@ gridlines.ylabel_style = {'size': 12, 'color': 'gray'}
 
 fig.tight_layout()
 ```
-<img width="748" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/c5351ea6-9f4a-4da2-a574-e2fbf3bd448f">
+<img width="747" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/117f357f-9478-4d20-8975-a9579b177954">
