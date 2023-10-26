@@ -56,7 +56,9 @@ for station in stations:
 clear_output(wait=True)
 print(f'{len(stations)} stations found!')
 ```
-
+```out
+2843 stations found!
+```
 ## Loading data for a particular station in a date range
 
 This part of the code will load the data for a one specific station requested withing a date range. The data will be loaded as a dictionary and converted to a pandas dataframe.
