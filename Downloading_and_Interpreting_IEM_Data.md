@@ -349,6 +349,7 @@ all_stations_data.sort_values(by='valid', ignore_index=True, inplace=True)
 all_stations_data.index = range(len(all_stations_data))
 all_stations_data
 ```
+<img width="922" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/7c96f57e-8e86-4c9f-a823-a9f63df2c486">
 
 ## Plotting and Processing Weather Data
 
@@ -594,7 +595,6 @@ def estimate_temperature(base_temp, base_altitude, target_altitude, lapse_rate=-
 
 all_stations_data['tslv'] = estimate_temperature(all_stations_data['tmpc'], all_stations_data['elevation'], 0)
 ```
-
 Now we have everything we need to interpolate the temperature at any altitude for any point in space and time. Let's rememeber that data is also taken at different times, and we don't want the data from 6 hours ago to influence our data now, so let's make it so we only care about data that's within **1 hr** of the point we want to predict data for.
 ALSO, within that 1 hour, the same station will have many measures of temperature, we want to make sure to only keep 1 measure per station, so we'll need to average them all.
 
@@ -656,7 +656,9 @@ interpolated_t = gaussian_interpolation(target, relevant_data, quantity)
 interpolated_t = estimate_temperature(interpolated_t, 0, target['elevation'])
 print(f'The interpolated target temperature is {interpolated_t}')
 ```
-
+```out
+The interpolated target temperature is 1.3432455596039703
+```
 Now let's interpolate it for a grid of points all through the US.
 
 ```python
@@ -721,7 +723,6 @@ gridlines.ylabel_style = {'size': 12, 'color': 'gray'}
 
 fig.tight_layout()
 ```
-
 <img width="760" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/28b6286b-7122-4ece-9e54-5395048a776e">
 
 ### Interpolating Wind Vector Data
@@ -791,6 +792,9 @@ interpolated_wind_E = estimate_wind_speed(interpolated_wind_E, 0, target['elevat
 interpolated_wind_N = estimate_wind_speed(interpolated_wind_N, 0, target['elevation'])
 
 print(f'The interpolated target wind vector is {(interpolated_wind_E, interpolated_wind_N)}')
+```
+```out
+The interpolated target wind vector is (12.79768515868249, 14.44332814565396)
 ```
 Now let's interpolate it for a grid of points all through the US.
 ```python
