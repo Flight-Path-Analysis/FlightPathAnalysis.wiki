@@ -1,4 +1,4 @@
-[DISCLAIMER] We'll incorporate un certainties to it eventually
+**DISCLAIMER:** We'll incorporate un certainties to it eventually
 
 This comprehensive guides shows the process of finding, downloading, and interpreting data from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (IEM) through web scraping. This will give us hourly precision on data.
 
