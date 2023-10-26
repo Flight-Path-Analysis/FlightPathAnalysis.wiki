@@ -253,7 +253,7 @@ def filter_stations(stations, startts, endts):
 startts = datetime.datetime(2023, 1, 1)
 endts = datetime.datetime(2023, 1, 2)
 # Filtering stations to ones that have data in between startts and endtts
-stations = sorted(filter_stations(stations, startts, endts))
+stations = filter_stations(stations, startts, endts)
 # Base URL to manipulate
 service = "http://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=all&tz=Etc/UTC&format=comma&latlon=yes&"
 # Adding dates to URL in proper format
@@ -300,6 +300,7 @@ data.drop('id', axis='columns', inplace=True)
 data.sort_values(by='valid', ignore_index=True, inplace=True)
 data
 ```
+<img width="922" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/073b9532-35bd-4d69-b544-839b0dcb7f0c">
 
 ## Loading data for multiple stations
 
