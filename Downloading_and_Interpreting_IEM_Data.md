@@ -721,3 +721,159 @@ fig.tight_layout()
 
 ### Interpolating Wind Vector Data
 
+For the wind, we'll be doing the same as we did with tempearture, but separately for East and North components of the wind vector we computed above.
+
+The model used for wind speed is a simple gradient model:
+$$S(h) = S(h_o) + W_G\left(h - h_o\right)$$
+
+Note, there are better models [here](https://en.wikipedia.org/wiki/Wind_gradient#Wind_turbines:~:text=Wind%20turbines%5B,as%3A%5B27%5D), but some break down at negative elevations
+
+Where
+ - $S(h_o)$ is the wind speed where it was measured (In Meters/Second)
+ - $h_o$ is the elevation of where the wind speed was measured (In Meters)
+ - $W_G$ is the _Wind Gradient_, that is, how many m/s the wind speed changes per meter of height (In Meters per Second/Meter). A stardard value used for it is $0.02\ m/s/m$
+ - $S(h)$ is the estimated wind speed at altitude $h$.
+
+```python
+def estimate_wind_speed(base_wind_speed, base_altitude, target_altitude, gradient=0.02):
+    """
+    Estimate the wind speed at a target altitude based on a simple wind gradient.
+    
+    Args:
+    base_wind_speed (float): The known wind speed at the base altitude (in meters/second).
+    base_altitude (float): The base altitude in meters.
+    target_altitude (float): The target altitude in meters for which to estimate the wind speed.
+    gradient (float): The rate at which wind speed increases with altitude (in (m/s)/m).
+
+    Returns:
+    float: The estimated wind speed at the target altitude.
+    """
+
+    # Calculate the estimated wind speed at the target altitude
+    estimated_wind_speed = base_wind_speed + gradient * (target_altitude - base_altitude)
+
+    return estimated_wind_speed
+
+all_stations_data['wslv_E'] = estimate_temperature(all_stations_data['wind_E'], all_stations_data['elevation'], 0)
+all_stations_data['wslv_N'] = estimate_temperature(all_stations_data['wind_N'], all_stations_data['elevation'], 0)
+```
+The code below shows the example code we can use for a single point in space and time
+```python
+target = {'lon': -99.29,
+          'lat': 40.30,
+          'elevation': 373.22,
+          'timestamp': 1672574062.84}
+
+quantity_a = 'wslv_E'
+quantity_b = 'wslv_N'
+
+relevant_data = all_stations_data[['station', 'lat', 'lon', 'elevation', 'timestamp', quantity_a, quantity_b, 'sigma']].copy()
+relevant_data = all_stations_data[abs(all_stations_data['timestamp'] - target['timestamp']) <= 3600/2]
+relevant_data = relevant_data.dropna(subset=[quantity_a, quantity_b])
+relevant_data = relevant_data.groupby('station').agg({
+    'lon': 'mean',
+    'lat': 'mean',
+    'elevation': 'mean',
+    'timestamp': 'mean',
+    quantity_a: 'mean',
+    quantity_b: 'mean',
+    'sigma': 'mean'
+})
+
+interpolated_wind_E = gaussian_interpolation(target, relevant_data, quantity_a)
+interpolated_wind_N = gaussian_interpolation(target, relevant_data, quantity_b)
+interpolated_wind_E = estimate_wind_speed(interpolated_wind_E, 0, target['elevation'])
+interpolated_wind_N = estimate_wind_speed(interpolated_wind_N, 0, target['elevation'])
+
+print(f'The interpolated target wind vector is {(interpolated_wind_E, interpolated_wind_N)}')
+```
+Now let's interpolate it for a grid of points all through the US.
+```python
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
+
+# timestamp of when we'd like the data to be interpolated for
+target_timestamp = 1672574062.84
+# elevation of the inteprolated data
+target_elevation = 0
+# quantities to be interpolated
+quantity_a = 'wslv_E'
+quantity_b = 'wslv_N'
+# Treating data for only the relevant data
+relevant_data = all_stations_data[['station', 'lat', 'lon', 'elevation', 'timestamp', quantity_a, quantity_b, 'sigma']].copy()
+relevant_data = all_stations_data[abs(all_stations_data['timestamp'] - target['timestamp']) <= 3600/2]
+relevant_data = relevant_data.dropna(subset=[quantity_a, quantity_b])
+relevant_data = relevant_data.groupby('station').agg({
+    'lon': 'mean',
+    'lat': 'mean',
+    'elevation': 'mean',
+    'timestamp': 'mean',
+    quantity_a: 'mean',
+    quantity_b: 'mean',
+    'sigma': 'mean'
+})
+
+# latitude grid to cover
+precision_lon = 50
+precision_lat = 25
+lons = np.linspace(stations_df['lon'].min(), stations_df['lon'].max(), num=precision_lon)
+lats = np.linspace(stations_df['lat'].min(), stations_df['lat'].max(), num=precision_lat)
+
+# Making grid of points
+LONS, LATS = np.meshgrid(lons, lats)
+lons_grid = np.ravel(LONS)
+lats_grid = np.ravel(LATS)
+interpolated_winds_E = np.array([gaussian_interpolation({'lon':lon, 'lat':lat}, relevant_data, quantity_a)
+                                  for lon, lat in zip(lons_grid, lats_grid)])
+interpolated_winds_N = np.array([gaussian_interpolation({'lon':lon, 'lat':lat}, relevant_data, quantity_b)
+                                  for lon, lat in zip(lons_grid, lats_grid)])
+
+
+WIND_E = interpolated_winds_E.reshape(LONS.shape)
+WIND_N = interpolated_winds_N.reshape(LONS.shape)
+
+WIND_E = estimate_wind_speed(WIND_E, 0, target_elevation)
+WIND_N = estimate_wind_speed(WIND_N, 0, target_elevation)
+
+wind_e = np.ravel(WIND_E)
+wind_n = np.ravel(WIND_N)
+
+# Nans break the quiver plotting, so let's remove them
+nan_mask = ~(np.isnan(wind_e) | np.isnan(wind_n))
+wind_e = wind_e[nan_mask]
+wind_n = wind_n[nan_mask]
+lons_grid = lons_grid[nan_mask]
+lats_grid = lats_grid[nan_mask]
+
+mags = np.sqrt(wind_e**2 + wind_n**2)
+mags_norm = (mags - np.min(mags))/(np.max(mags) - np.min(mags))
+
+colors = plt.cm.Reds(mags_norm)
+
+fig, ax = plt.subplots(subplot_kw={'projection': ccrs.PlateCarree()},
+                       figsize=[8, 4])
+
+# Adding boarders, coastlines, and states
+ax.add_feature(cfeature.BORDERS, linestyle=':')
+ax.add_feature(cfeature.COASTLINE)
+ax.add_feature(cfeature.STATES, linestyle=':')
+
+ax.quiver(lons_grid, lats_grid, wind_e/mags, wind_n/mags, color = colors)
+
+norm = Normalize(vmin=np.min(mags), vmax=np.max(mags))
+sm = ScalarMappable(cmap="Reds", norm=norm)  # use the same colormap ("Reds") as in your plot
+sm.set_array([])  # this line may be necessary depending on your matplotlib version
+
+# Adding the colorbar based on the ScalarMappable with the right normalization
+cbar = fig.colorbar(sm, ax=ax, orientation='vertical')
+cbar.set_label('Wind Speed (m/s)')  # set the label of the colorbar
+
+ax.set_extent([west_lon, east_lon, south_lat, north_lat], crs=ccrs.PlateCarree())  # crs indicates the coordinate reference system
+
+gridlines = ax.gridlines(draw_labels=True)
+gridlines.xlabel_style = {'size': 12, 'color': 'gray'}
+gridlines.ylabel_style = {'size': 12, 'color': 'gray'}
+
+fig.tight_layout()
+```
+<img width="748" alt="image" src="https://github.com/Flight-Path-Analysis/FlightPathAnalysis/assets/29161499/c5351ea6-9f4a-4da2-a574-e2fbf3bd448f">
