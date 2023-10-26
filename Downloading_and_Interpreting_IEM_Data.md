@@ -1,3 +1,5 @@
+[DISCLAIMER] We'll incorporate un certainties to it eventually
+
 This comprehensive guides shows the process of finding, downloading, and interpreting data from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (IEM) through web scraping. This will give us hourly precision on data.
 
 This will be done by manipulating the URI and URL that produces different requests to the webserver.
