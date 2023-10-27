@@ -19,6 +19,7 @@
 **Project Meetings**
  - [2023_10_20](2023_10_20)
  - [2023_10_27](2023_10_27)
+ - [2023_11_03](2023_11_03)
 
 **Other Independent Meetings**
  - [Andre & Hannah 2023_10_26](Andre_Hannah_2023_10_26)
