@@ -265,7 +265,7 @@ station = stations[0]
 columns_of_interest = ['station', 'valid', 'lon', 'lat', 'tmpf',
                     'relh', 'drct', 'sknt', 'p01i', 'skyc1', 'skyc2',
                     'skyc3', 'skyc4', 'skyl1', 'skyl2', 'skyl3', 'skyl4',
-                    'wxcodes', 'ice_accretion_1hr']
+                    'wxcodes', 'ice_accretion_1hr', 'metvar']
 # Building proper uri for the request
 uri = f"{service}&station={station['id']}"
 
