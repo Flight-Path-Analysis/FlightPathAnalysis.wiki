@@ -62,5 +62,7 @@ That is: For cruising, if the plane and wind are going in the same direction, th
 
 ## Estimating the coefficients $C_x$
 
-For the estimate of the coefficients associated to each of the quantities, we run an analysis where we try to correlate the different integrals measured by each flight, to the Fuel Consumption Index.
+For the estimate of the coefficients associated to each of the quantities, it boils down to an optimization problem. That is, what combination of coefficients $C_x$ best predicts the Fuel Consumption Index ($FCI$)? That is:
+$FCI = C_o + C_P I_P + C_C I_C + C_T I_T + C_W I_W + \dots$
+And then the $WIS$ would simply be defined as $WIS = FCI - C_o$, where $C_o$ would be a measure related to fuel consumption in optimal conditions.
 
