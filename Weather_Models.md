@@ -26,3 +26,7 @@ For this case, we know that:
 $$I_T(h) = \frac{1}{T_s}\gamma\log\left(\frac{h}{\gamma - h_s} + 1\right)$$
 
 Where $\gamma = \frac{T_s}{B}$
+
+Thus
+
+$$P(h) = P_o exp\left(-k \frac{1}{T_s}\gamma\log\left(\frac{h}{\gamma - h_s} + 1\right)\right)$$
