@@ -13,6 +13,7 @@
     - [Rate of Flight Data Download](Rate_of_Flight_Data_Download)
     - [Flight Data Treatment](Flight_Data_Treatment)
     - [Weather Models](Weather_Models)
+    - [Weather Influence Score](Weather_Influence_Score)
   - Not Used
     - [NOAA Weather API Usage](NOAA_Weather_API_Usage)
     - [Downloading and Interpreting Radar Level II Data](Downloading_and_Interpreting_Radar_Level_II_Data)
