@@ -29,4 +29,11 @@ Where $\gamma = \frac{T_s}{B}$
 
 Thus
 
-$$P(h) = P_o exp\left(-k \frac{1}{T_s}\gamma\log\left(\frac{h}{\gamma - h_s} + 1\right)\right)$$
+$$P(h) = P_o \left(\frac{h}{\gamma - h_s} + 1\right)^{-\frac{k\gamma}{T_s}}$$
+
+
+By plugging in the known values of $P(h_s) = P_s$
+$$P_s = P_o \left(\frac{1}{\frac{\gamma}{h_s} - 1} + 1\right)^{-\frac{k\gamma}{T_s}}$$
+
+
+
