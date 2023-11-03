@@ -23,4 +23,4 @@ $$T(h) = T_s + B (h - h_s)$$
 A = T_s - B h_s
 
 For this case, we know that:
-$$I_T(h) = \frac{1}{B}\log\left(\frac{B h}{T_s - B h_s} + 1\right)$$
+$$I_T(h) = \frac{1}{T_s}\frac{T_s}{B}\log\left(\frac{h}{T_s/B - h_s} + 1\right)$$
