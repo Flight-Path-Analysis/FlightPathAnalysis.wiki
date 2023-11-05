@@ -52,10 +52,10 @@ with open(config_path, 'r') as file:
         
 # Defining credentials filepath
 credentials_file_from_root = os.path.normpath(config['base-configs']['opensky-credentials'])
-credenials_file = os.path.join(root_path, credentials_file_from_root) # Defining path from this notebook to credentials file
+credentials_file = os.path.join(root_path, credentials_file_from_root) # Defining path from this notebook to credentials file
 
 # Loading credentials file
-with open(credenials_file, 'r') as file:
+with open(credentials_file, 'r') as file:
     credentials = yaml.safe_load(file)
 
 # Creates an instance of a logger class to log all that happens, optional (but encouraged).
