@@ -53,8 +53,8 @@ The wind influence will be a piecewise function, as headwind is beneficial durin
 $$
 \Gamma_W(\vec{x}) = 
 \begin{cases}
-\hat{v}_a(\vec{x})\cdot\hat{v}_w(\vec{x}) \frac{\left|\vec{v}_w(\vec{x}) - \vec{v}_p(\vec{x})\right|}{\left|\vec{v}_p(\vec{x})\right|}, & \vec{x} \in cruise \\
--\hat{v}_a(\vec{x})\cdot\hat{v}_w(\vec{x}) \frac{\left|\vec{v}_w(\vec{x}) - \vec{v}_p(\vec{x})\right|}{\left|\vec{v}_p(\vec{x})\right|}, & \vec{x} \in takeoff\ or\ \vec{x} \in landing \\
+\hat{v}_a(\vec{x})\cdot\hat{v}_w(\vec{x}) \frac{\left|\vec{v}_w(\vec{x}) - \vec{v}_a(\vec{x})\right|}{\left|\vec{v}_a(\vec{x})\right|}, & \vec{x} \in cruise \\
+-\hat{v}_a(\vec{x})\cdot\hat{v}_w(\vec{x}) \frac{\left|\vec{v}_w(\vec{x}) - \vec{v}_a(\vec{x})\right|}{\left|\vec{v}_a(\vec{x})\right|}, & \vec{x} \in takeoff\ or\ \vec{x} \in landing \\
 \end{cases}
 $$
 
