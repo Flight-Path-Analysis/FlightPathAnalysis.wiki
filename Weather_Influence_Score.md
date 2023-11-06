@@ -7,13 +7,13 @@ Given the 4-D path of an airfract $\vec{x}=\left(t,x,y,z\right)$, the $WIS$ is c
 
 $$WIS = C_P I_P + C_C I_C + C_T I_T + C_W I_W + \dots$$
 
-Where $C_x$ are coefficients associated to different weather quantities of interest, and $I_x$ stands for the integration of the flight path over the influence of the different weather quantities. For example:
+Where $C_X$ are coefficients associated to different weather quantities of interest, and $I_X$ stands for the integration of the flight path over the influence of the different weather quantities. For example:
 
-$I_p$ is the integration of the flight path over the Precipitation Influence Function through the path
+$I_P$ is the integration of the flight path over the Precipitation Influence Function through the path
 
-$$I_p = \int_P \Gamma_P(\vec{x})d^4x$$
+$$I_P = \int_S \Gamma_P(\vec{x})d^4x$$
 
-Where $\Gamma_P(\vec{x})$ is the Precipitation Influence Function at the time and location $\vec{x}$, which translates solely to the precipitation measure from weather stations $\Gamma_P(\vec{x}) = P(\vec{x}).
+Where $S$ is the path in question, and $\Gamma_P(\vec{x})$ is the Precipitation Influence Function at the time and location $\vec{x}$, which translates solely to the precipitation measure from weather stations $\Gamma_P(\vec{x}) = P(\vec{x}).
 
 In some cases, the Influence Function of a quantity can be more complex, for example; temperature. There's an optimal temperature at which turbines operate, too high or too little would decrease the performance, so a simple model for the Temperature Influence Function would be:
 $$\Gamma_T(\vec{x}) = 1 - A e^{-k\left(T\left(\vec{x}\right) - T_{opt}\right)^2}$$
